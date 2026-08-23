@@ -21,5 +21,9 @@ The live preview was exercised for Objects, Accretion disk, Schwarzschild, Retro
 - [x] Apply only high-value simulation, UI, performance, and accessibility refinements.
 - [x] Prepare a release-quality README, contribution guidance, and appropriate repository files.
 - [x] Create a public GitHub repository with description, topics, homepage, screenshots, and clean commit history.
-- [ ] Confirm the public Manus deployment, repository links, and refresh behavior work correctly.
-- [ ] Run final lint/type/test/build checks and deliver the public release links.
+- [x] Confirm the public Manus deployment, repository links, and refresh behavior work correctly.
+- [x] Run final lint/type/test/build checks and deliver the public release links.
+
+## Release evidence
+
+The public demo is available at `https://relativobs-c4fieagf.manus.space/` and the public repository is available at `https://github.com/DAV4H/relativistic-observer`. The production server returned `200 OK` for both the root and a deep-link refresh fallback. Local type checks, four physics tests, and the production build succeeded. GitHub Actions run `32638323174` passed the repository's type-check, test, and build workflow on commit `dc3743b`.
