@@ -14,3 +14,12 @@
 ## Evidence
 
 The live preview was exercised for Objects, Accretion disk, Schwarzschild, Retrograde, Environment, Ultra/adaptive quality, camera reset, wheel zoom, GARGANTUA, pause, play, and 4× time scale. The preset registry contains GARGANTUA, SCHWARZSCHILD, RAPID KERR, EDGE-ON, FACE-ON, EXTREME LENSING, and PHOTON RING. Validation completed with `pnpm check`, four passing physics tests, and `pnpm build`.
+
+## Public release checklist
+
+- [ ] Audit source, dependencies, assets, and release configuration for public readiness.
+- [ ] Apply only high-value simulation, UI, performance, and accessibility refinements.
+- [ ] Prepare a release-quality README, contribution guidance, and appropriate repository files.
+- [ ] Create a public GitHub repository with description, topics, homepage, screenshots, and clean commit history.
+- [ ] Confirm the public Manus deployment, repository links, and refresh behavior work correctly.
+- [ ] Run final lint/type/test/build checks and deliver the public release links.

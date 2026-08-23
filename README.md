@@ -1,60 +1,112 @@
 # Relativistic Observer
 
-![Relativistic Observer interface](/manus-storage/relativistic-observer-cinematic_7cc6f213.jpg)
+![Relativistic Observer interface](https://relativobs-c4fieagf.manus.space/manus-storage/relativistic-observer-cinematic_7cc6f213.jpg)
 
-Relativistic Observer is a browser-based, real-time scientific visualization for exploring a configurable rotating black hole from a movable observer’s point of view. It uses a single fullscreen WebGL2 shader pass to approximate the black-hole shadow, a thin turbulent accretion disk, gravitational lensing, relativistic Doppler beaming, gravitational redshift, photon-ring structure, and a procedural background star field.
+**Relativistic Observer** is an interactive WebGL2 field instrument for exploring the visual signatures of a rotating black hole. It combines an original full-screen shader with live Kerr/Schwarzschild measurements, configurable disk emission, Doppler beaming, gravitational-redshift modulation, photon-ring layers, and a procedural stellar background.
 
-> **This project is a real-time scientific visualization, not a full numerical general-relativity solver.**
-
-The visual language is inspired by scientific visualization principles associated with Interstellar’s Gargantua, without claiming affiliation with the film and without using copyrighted movie assets, screenshots, textures, extracted footage, or models. All visual output is generated procedurally in the browser, with original interface assets used only as supporting material.
+> This is an educational, real-time visualization—not a numerical general-relativity solver or a scientifically validated black-hole image generator.
 
 ## Live demo
 
-The project runs through the Manus preview environment. In a normal local checkout, run `pnpm dev` and open the Vite URL printed by the terminal.
+Open the public simulation at **[relativobs-c4fieagf.manus.space](https://relativobs-c4fieagf.manus.space/)**. The demo is client-rendered; a current browser with WebGL2 enabled is required.
 
-## Physics implemented
+## Features
 
-The measurement layer includes the Schwarzschild radius, Kerr outer horizon, spin validation, Bardeen-style equatorial ISCO approximation, approximate orbital velocity, observer distance in gravitational radii, and unit conversions to kilometers and solar masses. Changing spin changes the horizon scale, ISCO, frame-dragging contribution to disk behavior, shadow asymmetry, and photon-region response. Schwarzschild mode forces spin to zero.
+| Area | Included capabilities |
+| --- | --- |
+| **Field rendering** | A procedural black-hole shadow, a warm turbulent accretion disk, lensed far-side disk imagery, layered photon-ring structure, and a warped procedural star field. |
+| **Physics readouts** | Schwarzschild radius, Kerr outer horizon, a Bardeen-style equatorial ISCO approximation, approximate orbital velocity, solar-mass conversions, and observer distance in gravitational radii. |
+| **Interaction** | Direct pointer-drag orbiting, scroll-to-approach zoom, camera reset, capture view, keyboard shortcuts, responsive panels, and structured presets. |
+| **Parameters** | Mass, spin and rotation direction, disk temperature/density/thickness/turbulence, lensing, Doppler/redshift strength, photon-ring layers, frame dragging, environment, and visual diagnostics. |
+| **Performance** | LOW, MEDIUM, HIGH, and ULTRA profiles; adaptive quality hysteresis; resolution scaling; low-cost shader paths; and a live FPS measurement. |
 
-The renderer applies an analytical screen-space approximation rather than tracing a null geodesic per pixel. The shadow silhouette, lensing offset, upper and lower far-side disk images, relativistic beaming, redshift, and higher-order photon-ring layers are all derived from the same field variables so they respond coherently to controls.
+## Physics model
 
-## Controls and features
+The measurement layer uses standard Kerr and Schwarzschild relationships for the outer horizon and the equatorial innermost stable circular orbit (ISCO). In the app, spin influences the outer horizon readout, ISCO, directional disk behavior, shadow asymmetry, and the field-dragging contribution. This reflects the qualitative physics of rotating black holes while remaining deliberately lightweight.[1]
 
-The **Black hole**, **Accretion disk**, **Relativity**, **Camera**, **Environment**, **Objects**, **Visualization**, **Performance**, and **Simulation** sections are collapsible. Sliders are connected directly to the shader uniforms or state-backed scientific readouts. Presets include Gargantua, Schwarzschild, Rapid Kerr, Edge-on, Face-on, Extreme Lensing, Photon Ring, Empty Space, and Custom.
+The renderer is **not** a per-pixel null-geodesic integrator. It uses a coherent analytical screen-space field: an event-horizon-scale shadow occludes the center, lensed coordinates displace the background and disk, a separate far-side disk term suggests strong lensing, and directional Doppler/redshift terms modulate emitted disk light. Photon rings are layered visual approximations controlled by the same lensing and spin parameters. The result is designed to be responsive and educational on ordinary laptops, not to reproduce an Event Horizon Telescope observation.[2] [3]
 
-The observer can approach from 42 Rg to 3.5 Rg, adjust inclination, azimuth, field of view, lensing quality, disk temperature, density, turbulence, rotation, photon-ring order, star density, and simulation speed. Dragging the viewport changes camera azimuth and inclination directly. Optional simplified test objects add a low-count orbital marker to the live field. Capture View hides the instrument panels for screen recording; press `Esc` or `Cmd/Ctrl + K` to return.
+| Effect | Treatment in this project |
+| --- | --- |
+| Event horizon / shadow | A parameterized shadow silhouette derived from the selected mass and spin field. |
+| Accretion disk | A thin, turbulent analytical emission field with configurable temperature, density, thickness, hotspots, rotation, and accretion rate. |
+| Gravitational lensing | A screen-space deflection and far-side disk approximation; no numerical geodesic integration is performed. |
+| Doppler and redshift | Directional emission and gravitational-redshift modulation intended to communicate the effect qualitatively. |
+| Photon rings | Layered, control-responsive brightness bands rather than a validated photon-orbit calculation. |
 
-## Performance modes
+## Controls
 
-| Mode | Resolution scale | Lensing | Stars | Photon rings | Intended use |
-| --- | ---: | ---: | ---: | ---: | --- |
-| LOW | 0.50× | Simplified | Sparse | First order | Weak integrated graphics and older laptops |
-| MEDIUM | 0.78× | Balanced | Moderate | Up to third order | Default university/student hardware |
-| HIGH | 0.96× | Detailed | Dense | Up to fourth order | Stronger integrated or discrete GPUs |
-| ULTRA | 1.00× | Maximum practical | Dense | Up to fifth order | High-quality capture and demonstrations |
+| Input | Action |
+| --- | --- |
+| **Drag in the field** | Orbit azimuth and inclination. |
+| **Scroll in the field** | Move the observer closer to or farther from the black hole. |
+| **Black hole panel** | Select Kerr or Schwarzschild behavior, vary mass/spin, and choose prograde or retrograde rotation. |
+| **Accretion disk / Relativity panels** | Tune disk structure, lensing, beaming, redshift, frame dragging, and ring structure. |
+| **Camera / Environment / Visualization panels** | Adjust observation geometry, stars, background, rays, grid, shadow, and tone mapping. |
+| **Performance panel** | Set a render profile, custom resolution scale, and adaptive-quality mode. |
+| **Simulation panel** | Pause, resume, set time scale, or reset the observation. |
+| **Preset menu** | Load Gargantua, Schwarzschild, Rapid Kerr, Edge-on, Face-on, Extreme Lensing, or Photon Ring states. |
+| **Capture View** | Hide the instrument panels for presentation or recording; press `Esc` or `Cmd/Ctrl + K` to return. |
 
-Adaptive quality uses hysteresis. When performance is consistently low it reduces quality in discrete steps; when performance remains healthy it restores quality gradually. It changes render resolution, lensing accuracy, photon-ring order, star density, turbulence, and post-processing rather than freezing the app. The FPS counter is visible in the readout and status bar.
+## Technology
 
-## Scientific approximations and limitations
+The app is a static client application built with **React 19**, **TypeScript**, **Vite 7**, **Three.js**, **WebGL2**, and **Tailwind CSS 4**. The renderer uses a Three.js orthographic scene containing one custom GLSL3 full-screen shader pass. Scientific state, measurement helpers, presets, and controls remain in separate, testable TypeScript modules.
 
-**Physically modeled:** Kerr and Schwarzschild parameter relationships, the outer horizon, ISCO behavior, mass scaling, disk inclination, approximate orbital velocity, and the directionally meaningful relationship between disk rotation and Doppler brightness asymmetry.
+## Running locally
 
-**Approximated:** screen-space gravitational lensing, far-side disk duplication, photon-ring order, gravitational redshift, frame-dragging influence, background star distortion, and test-object trajectories. These are efficient analytical fields designed for real-time GPU rendering, not a validated relativistic ray-tracing result.
+Use Node.js 22 or later and pnpm 10 or later.
 
-**Purely visual:** filmic tone mapping, subtle grain, interface material, cinematic framing, and the educational ray overlays. The rubber-sheet analogy is not used as literal spacetime geometry. Cinematic Mode is an observation composition, not a claim about exactly what a human observer would see near or beyond an event horizon.
+```bash
+git clone https://github.com/DAV4H/relativistic-observer.git
+cd relativistic-observer
+corepack enable
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-## Browser requirements
+The terminal will print a local Vite URL. For a production check, run:
 
-The recommended browser is a current Chromium, Firefox, or Safari release with WebGL2 enabled. The application does not require CUDA, RTX hardware, hardware ray tracing, or a high-end gaming GPU. LOW mode is designed as the safe starting point for entry-level laptops, though exact FPS depends on browser, driver, resolution, and thermals.
+```bash
+pnpm check
+pnpm exec vitest run
+pnpm build
+pnpm start
+```
 
-## Architecture
+## Performance notes
 
-React owns modular simulation state and UI. `client/src/lib/physics.ts` contains stable measurement helpers; `client/src/lib/simulation.ts` defines the instrument state and performance presets; `client/src/lib/presets.ts` holds live preset patches; `client/src/rendering/RelativisticRenderer.ts` owns the Three.js fullscreen plane, WebGL2 material, uniforms, and rendering loop; UI is split into `ScientificViewport`, `ControlPanel`, and `InfoPanel`.
+The renderer tracks a rolling FPS estimate. Adaptive quality steps down after repeated low readings and gradually restores quality after sustained headroom; it changes pixel ratio, lensing detail, ring order, star density, turbulence, and tone mapping rather than freezing the interface. Start with **LOW** on modest integrated GPUs and move upward only when the readout is stable.
 
-## Future improvements
+The release build splits the WebGL runtime, React runtime, UI icons, control panel, and measurement panel into separately cacheable chunks. Development-only diagnostics are excluded from the production artifact.
 
-Future iterations could add a precomputed Kerr lensing lookup texture, a true orbit camera with pointer gestures, a more explicit 2D equatorial-plane educational view, validated null-geodesic examples for selected disk points, WebGL timer queries for more precise quality adaptation, and a trajectory buffer for user-authored test-object paths.
+## Project structure
+
+```text
+client/src/
+├── components/       # Scientific viewport, controls, and live measurements
+├── lib/              # Simulation state, presets, and deterministic physics helpers
+├── pages/            # Application composition and keyboard interaction
+└── rendering/        # Three.js setup and custom GLSL3 field renderer
+```
+
+## Limitations
+
+The visualization should not be used for research, observation planning, orbital prediction, or numerical comparison. It does not solve Einstein's field equations, trace physical photon geodesics, model radiative transfer, represent a specific black hole, or make observational claims. The palette, filmic post-processing, grain, capture framing, educational overlays, and supporting UI imagery are artistic presentation choices. Exact frame rate depends on the browser, GPU, display resolution, driver, and thermal conditions.
+
+The project is visually inspired by the broad idea of scientific black-hole visualization and does not use film screenshots, footage, models, or textures. It has no affiliation with *Interstellar*, the Event Horizon Telescope Collaboration, or NASA.
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md), keep visual changes honest about their approximation level, and run the validation commands before opening a pull request.
 
 ## License
 
-MIT License. See the project license metadata for the full terms.
+Distributed under the [MIT License](LICENSE).
+
+## References
+
+[1] [Bardeen, Press, and Teukolsky (1972), *Rotating black holes: locally nonrotating frames, energy extraction, and scalar synchrotron radiation*](https://ui.adsabs.harvard.edu/abs/1972ApJ...178..347B/abstract)
+
+[2] [NASA, *Black Hole Anatomy*](https://science.nasa.gov/universe/black-holes/anatomy/)
+
+[3] [Event Horizon Telescope, *FAQ*](https://eventhorizontelescope.org/faq)
